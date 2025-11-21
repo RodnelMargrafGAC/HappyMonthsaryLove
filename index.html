@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Happy Monthsary 💕</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        background: url('noao0107a.png') no-repeat center center/cover;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        flex-direction: column;
+        font-family: 'Poppins', sans-serif;
+        overflow: hidden;
+        text-align: center;
+        padding: 20px;
+        position: relative;
+        transition: background 0.5s ease;
+    }
+
+    body::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 100%; height: 100%;
+        background: rgba(255,182,193,0.25);
+        z-index: 0;
+    }
+
+    h1, h2, p { position: relative; z-index: 1; }
+
+    h1 {
+        font-size: 2.4em;
+        color: #fff;
+        text-shadow: 2px 2px 8px rgba(0,0,0,0.4);
+        animation: fadeIn 2s ease-in-out;
+    }
+
+    h2 {
+        font-size: 1.4em;
+        color: #fff;
+        margin-top: 5px;
+        font-weight: 400;
+        letter-spacing: 1px;
+        animation: fadeIn 2.5s ease-in-out;
+    }
+
+    p {
+        font-size: 1.1em;
+        color: #fff;
+        max-width: 600px;
+        line-height: 1.6em;
+        margin-top: 20px;
+        text-shadow: 1px 1px 4px rgba(0,0,0,0.6);
+        animation: fadeIn 3s ease-in-out;
+    }
+
+    @keyframes fadeIn {
+        from { opacity:0; transform: translateY(20px); }
+        to { opacity:1; transform: translateY(0); }
+    }
+
+    .heart {
+        position: absolute;
+        bottom: -20px;
+        color: #ff4f81;
+        font-size: 24px;
+        animation: floatUp 6s linear infinite;
+        opacity: 0.8;
+        z-index: 0;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(0) scale(1); opacity:0.9; }
+        100% { transform: translateY(-100vh) scale(1.5); opacity:0; }
+    }
+
+    #musicBtn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: rgba(255,255,255,0.4);
+        border: none;
+        padding: 12px 18px;
+        border-radius: 30px;
+        color: white;
+        cursor: pointer;
+        font-size: 14px;
+        backdrop-filter: blur(5px);
+        box-shadow: 0 4px 10px rgba(255,0,102,0.4);
+        transition: 0.3s;
+        z-index: 2;
+    }
+
+    #musicBtn:hover { background: rgba(255,255,255,0.6); }
+
+    /* Sidebar */
+    #sidebar {
+        position: fixed;
+        top: 50%;
+        left: -250px;
+        transform: translateY(-50%);
+        width: 220px;
+        background: rgba(255,182,193,0.85);
+        padding: 20px 15px;
+        border-top-right-radius: 20px;
+        border-bottom-right-radius: 20px;
+        color: #fff;
+        font-weight: 500;
+        text-align: left;
+        z-index: 2;
+        box-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+        transition: left 0.4s ease;
+    }
+
+    #sidebar.show { left: 0; }
+    #sidebar div { margin-bottom: 10px; cursor: pointer; transition: transform 0.2s; }
+    #sidebar div:hover { transform: scale(1.05); }
+
+    #sidebar .today {
+        font-weight: bold;
+        color: #ffeb3b;
+        text-shadow: 1px 1px 4px #000;
+    }
+
+    @media (max-width:600px) {
+        h1 { font-size:2em; }
+        p { font-size:1em; padding:0 10px; }
+        #sidebar { width:180px; padding:15px 10px; font-size:0.9em; }
+    }
+
+    #toggleSidebar {
+        position: fixed;
+        top: 50%;
+        left: 0;
+        transform: translate(-50%, -50%);
+        background: rgba(255,182,193,0.85);
+        border: none;
+        border-radius: 50%;
+        padding: 10px 14px;
+        cursor: pointer;
+        color: white;
+        font-size: 16px;
+        box-shadow: 2px 2px 12px rgba(0,0,0,0.3);
+        z-index: 3;
+        transition: background 0.3s;
+    }
+</style>
+</head>
+
+<body>
+
+<button id="toggleSidebar">☰</button>
+<div id="sidebar"></div>
+
+<audio id="bgMusic" preload="auto" autoplay loop>
+    <source src="Di Nakakasawa - Arthur Nery feat. Kiyo II_ The Second Album (Official Audio).mp3" type="audio/mpeg">
+</audio>
+
+<h1>💖 Happy Monthsary 💖</h1>
+<h2>To my Lovelove</h2>
+
+<p>
+Thankful ako naging jowa kita hehehe, kahit lagi mo kung inaasar at napipikon okay lang sakin kasi love naman kita. 
+Thankful din ako kay Lord na binigyan ako ng dragon na may saltik pa minsan-minsan HAHAHAHAH. 
+Don’t u worry Love! wala yan sa vocabulary ko yung cheating — and I LOVE YOU SO MUCH MWAAAAAAH 💕
+</p>
+
+<button id="musicBtn">⏸ Pause Music</button>
+
+<script>
+// Floating hearts
+function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 10 + "px";
+    heart.style.animationDuration = Math.random() * 3 + 3 + "s";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 300);
+
+// Music controls
+const music = document.getElementById("bgMusic");
+const btn = document.getElementById("musicBtn");
+let playing = true;
+
+music.volume = 0;
+const fadeIn = setInterval(() => {
+    if (music.volume < 1) music.volume += 0.1;
+    else clearInterval(fadeIn);
+}, 150);
+
+btn.onclick = () => {
+    if (playing) { music.pause(); btn.textContent = "🎵 Play Music"; }
+    else { music.play(); btn.textContent = "⏸ Pause Music"; }
+    playing = !playing;
+};
+
+// Monthsary auto generation
+const startDate = new Date("2025-10-22");
+
+function generateMonthsaries() {
+    let list = [];
+    let count = 1;
+    let current = new Date(startDate);
+    let today = new Date();
+
+    while (current <= today) {
+        list.push({
+            number: count,
+            date: current.toDateString(),
+            bg: "noao0107a.png"
+        });
+
+        current = new Date(current.getFullYear(), current.getMonth() + 1, current.getDate());
+        count++;
+    }
+    return list;
+}
+
+// Load into sidebar
+function updateSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const today = new Date();
+    const todayStr = today.toDateString();
+
+    const monthsaries = generateMonthsaries();
+    sidebar.innerHTML = "";
+
+    monthsaries.forEach(m => {
+        const div = document.createElement("div");
+        div.textContent = `${m.number} Monthsary – ${m.date}`;
+        if (m.date === todayStr) {
+            div.classList.add("today");
+            document.body.style.background = `url('${m.bg}') no-repeat center center/cover`;
+        }
+        sidebar.appendChild(div);
+    });
+}
+
+updateSidebar();
+
+// Toggle sidebar
+document.getElementById("toggleSidebar").onclick = () => {
+    document.getElementById("sidebar").classList.toggle("show");
+};
+</script>
+
+</body>
+</html>
